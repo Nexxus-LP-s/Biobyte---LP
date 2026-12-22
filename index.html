@@ -1,6 +1,46 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<!-- Google Ads | Biobyte - LP SACIH
+     Cole este bloco inteiro no index.html, logo depois da tag <head>.
+     Cole uma unica vez. Nao precisa alterar o formulario nem os botoes. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18426163001"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+
+  // Conversao "Envio de formulario": usa o evento que a LP ja dispara no sucesso do envio
+  (function () {
+    var pushOriginal = window.dataLayer.push;
+    window.dataLayer.push = function () {
+      var retorno = pushOriginal.apply(window.dataLayer, arguments);
+      for (var i = 0; i < arguments.length; i++) {
+        if (arguments[i] && arguments[i].event === 'lead_form_sucesso') {
+          gtag('event', 'conversion', {
+            send_to: 'AW-18426163001/C0PJCOi_1tEdELneo9JE',
+            value: 1.0,
+            currency: 'BRL'
+          });
+        }
+      }
+      return retorno;
+    };
+  })();
+
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'AW-18426163001');
+
+  // Conversao "Clique no WhatsApp": vale para todos os links wa.me da pagina
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"]');
+    if (!link) return;
+    gtag('event', 'conversion', {
+      send_to: 'AW-18426163001/GGjGCOu_1tEdELneo9JE',
+      value: 1.0,
+      currency: 'BRL'
+    });
+  }, true);
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>biobyte.lp</title>
